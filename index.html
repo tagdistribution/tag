@@ -75,7 +75,7 @@ const pic=x=>'<div class="pic">'+(x.img?'<img alt="" src="'+x.img+'">':'<div cla
 const money=v=>Math.round(v).toLocaleString('en')+' ج';
 function total(){let s=0;D.items.forEach((x,i)=>s+=(cart[i]||0)*x.p);return s}
 function draw(){
-if(!role){$('nav').innerHTML='';$('out').innerHTML='';$('app').innerHTML='<div class="box">'+esc(msg)+'<p>'+(D.pin?'رقم موبايل المندوب أو كود المدير':'أول مرة: المدير يعمل الكود بتاعه (4 أرقام على الأقل)')+'</p><input class="w" id="pin" type="password" inputmode="numeric"><button class="go" onclick="login()">دخول</button></div>';return}
+if(!role){$('nav').innerHTML='';$('out').innerHTML='';$('app').innerHTML='<div class="box">'+esc(msg)+'<p>رقم المستخدم</p><input class="w" id="pin" type="password" inputmode="numeric"><button class="go" onclick="login()">دخول</button></div>';return}
 $('nav').innerHTML=[[0,'فاتورة'],[1,'العربية'],[2,'المصاريف'],[5,'السجل']].concat(boss?[[6,'الداشبورد'],[3,'المدير'],[4,'الأصناف']]:[]).map(([i,n])=>'<button class="'+(i==tab?'on':'')+'" onclick="go('+i+')">'+n+'</button>').join('')+'<button onclick="logout()">خروج</button>';
 const today=D.inv.filter(v=>v.d==new Date().toDateString());
 const sales=today.reduce((s,v)=>s+v.net,0),prof=today.reduce((s,v)=>s+v.net-v.cost,0);
